@@ -123,19 +123,24 @@ h1 {
   .time strong { font-size: 20px; }
 }
 </style>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
+
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
-  appId: "30d94e10-cfdd-459f-93a6-d19904313c43",
-  serviceWorkerPath: "/babyyyy-birthday-surprise/OneSignalSDKWorker.js",
-  serviceWorkerParam: {
-    scope: "/babyyyy-birthday-surprise/"
-  },
-});
+      appId: "30d94e10-cfdd-459f-93a6-d19904313c43",
+      serviceWorkerPath: "/babyyyy-birthday-surprise/OneSignalSDKWorker.js",
+      serviceWorkerParam: {
+        scope: "/babyyyy-birthday-surprise/"
+      }
+    });
+
+    await OneSignal.Slidedown.promptPush();
   });
 </script>
+  
 </head>
 
 <body>
