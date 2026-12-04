@@ -124,20 +124,36 @@ h1 {
 }
 </style>
   
+  
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
 
   OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "30d94e10-cfdd-459f-93a6-d19904313c43",
-      serviceWorkerPath: "/babyyyy-birthday-surprise/OneSignalSDKWorker.js",
-      serviceWorkerParam: {
-        scope: "/babyyyy-birthday-surprise/"
-      }
-    });
+    try {
+      await OneSignal.init({
+        appId: "30d94e10-cfdd-459f-93a6-d19904313c43",
+        serviceWorkerPath: "/babyyyy-birthday-surprise/OneSignalSDKWorker.js",
+        serviceWorkerParam: {
+          scope: "/babyyyy-birthday-surprise/"
+        }
+      });
 
-    await OneSignal.Slidedown.promptPush();
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<p style="position:fixed;bottom:10px;left:10px;background:#dfffe5;color:#174d28;padding:12px;z-index:99999;border-radius:10px;">OneSignal initialized successfully</p>'
+      );
+
+      await OneSignal.Slidedown.promptPush();
+
+    } catch (error) {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        '<p style="position:fixed;bottom:10px;left:10px;background:#ffe1e1;color:#800;padding:12px;z-index:99999;">OneSignal error: ' +
+        String(error.message) +
+        '</p>'
+      );
+    }
   });
 </script>
   
