@@ -1,10 +1,11 @@
 
+          
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Babyyyyy 🎀</title>
+<title>A Royal Invitation for Babyyyyy 🎀</title>
 
 <style>
 * {
@@ -13,168 +14,425 @@
   box-sizing: border-box;
 }
 
+:root {
+  --gold: #e8c77e;
+  --cream: #f5e5c2;
+  --red: #780f20;
+  --dark: #21070d;
+}
+
 body {
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #64202b, #21070d 75%);
+  color: var(--cream);
   font-family: Georgia, serif;
-  background: linear-gradient(145deg,#ffe4ef,#f4e4ff,#fff0f5);
-  color: #743d60;
   overflow-x: hidden;
 }
 
-.container {
+button {
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.scene {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
+  min-height: 100svh;
+  display: none;
   align-items: center;
-  padding: 25px;
-  position: relative;
-}
-
-.card {
-  width: 100%;
-  max-width: 420px;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px 16px;
   text-align: center;
-  padding: 35px 22px;
-  border-radius: 28px;
-  background: rgba(255,255,255,.72);
-  border: 1px solid white;
-  box-shadow: 0 15px 50px #c98aaa35;
+}
+
+.scene.active {
+  display: flex;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ROYAL SCROLL */
+
+.scroll-stage {
+  width: min(92vw, 490px);
+  height: 490px;
   position: relative;
-  z-index: 2;
+  perspective: 1000px;
+  filter: drop-shadow(0 20px 30px #0009);
 }
 
-.ribbon {
-  font-size: 48px;
-  animation: float 3s ease-in-out infinite;
+.parchment {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse, #fff4d8, #dfc18a);
+  color: #542a20;
+  border: 5px solid #b58b48;
+  box-shadow: inset 0 0 35px #9b693b55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  z-index: 1;
 }
 
-h1 {
-  font-size: 34px;
-  margin: 15px 0;
-  color: #bd6492;
+.parchment-content {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s ease, transform 1s ease;
+  width: 100%;
 }
 
-.subtitle {
+.scroll-stage.open .parchment-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .8s;
+}
+
+.parchment h1 {
+  font-size: clamp(29px, 8vw, 43px);
+  color: #74202b;
+  font-style: italic;
+  margin: 18px 0;
+}
+
+.parchment p {
+  line-height: 1.9;
   font-size: 15px;
-  line-height: 1.7;
-  color: #966b83;
+}
+
+.ornament {
+  color: #a87b32;
+  font-size: 27px;
+  margin: 12px;
+}
+
+.cloth {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 3;
+  background:
+    linear-gradient(90deg,
+      #4a0813, #a21d30 18%,
+      #720d20 50%, #a21d30 82%, #420710);
+  transition: transform 1.7s cubic-bezier(.7,0,.2,1);
+  border-left: 5px solid #d3aa62;
+  border-right: 5px solid #d3aa62;
+}
+
+.cloth-top {
+  top: 0;
+  border-top: 5px solid #d3aa62;
+}
+
+.cloth-bottom {
+  bottom: 0;
+  border-bottom: 5px solid #d3aa62;
+}
+
+.cloth-top::after,
+.cloth-bottom::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: 23px;
+  background: linear-gradient(
+    #f1d28b, #a77932, #f1d28b
+  );
+  border-radius: 12px;
+  box-shadow: 0 4px 9px #0008;
+}
+
+.cloth-top::after {
+  bottom: -12px;
+}
+
+.cloth-bottom::after {
+  top: -12px;
+}
+
+.scroll-stage.open .cloth-top {
+  transform: translateY(-110%);
+}
+
+.scroll-stage.open .cloth-bottom {
+  transform: translateY(110%);
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(#b92d39, #650b19);
+  border: 3px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  box-shadow: 0 5px 20px #0008;
+  transition: opacity .4s, transform .5s;
+}
+
+.scroll-stage.open .seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.4);
+}
+
+.main-button {
+  margin-top: 25px;
+  padding: 15px 28px;
+  color: #3a1711;
+  background: linear-gradient(
+    135deg, #f8dfa1, #c28a39
+  );
+  border: 1px solid #ffe9ae;
+  border-radius: 4px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px #0006;
+  transition: transform .2s, filter .2s;
+}
+
+.main-button:active {
+  transform: scale(.96);
+}
+
+.main-button:hover {
+  filter: brightness(1.1);
+}
+
+#enterButton {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s;
+}
+
+#enterButton.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* COUNTDOWN SCENE */
+
+.countdown-card {
+  width: min(92vw, 470px);
+  padding: 35px 22px;
+  border: 1px solid #bd9250;
+  background:
+    linear-gradient(145deg, #4b111c, #21070d);
+  box-shadow:
+    0 0 35px #c18a3730,
+    inset 0 0 25px #c18a3715;
+  border-radius: 8px;
+}
+
+.crown {
+  font-size: 43px;
+  margin-bottom: 14px;
+}
+
+.countdown-card h1 {
+  color: var(--gold);
+  font-size: clamp(30px, 8vw, 43px);
+  margin: 12px 0;
+  font-style: italic;
+}
+
+.countdown-card .subtitle {
+  color: #e8d2a8;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 .countdown {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin: 30px 0 20px;
+  margin: 30px 0 22px;
 }
 
 .time {
-  background: #fff0f6;
-  border: 1px solid #f8d4e5;
-  border-radius: 16px;
+  border: 1px solid #b48b4c;
+  background: #280a11;
   padding: 15px 3px;
+  border-radius: 5px;
 }
 
 .time strong {
   display: block;
-  font-size: 25px;
-  color: #bd6492;
+  font-size: clamp(20px, 6vw, 28px);
+  color: #f3d18a;
 }
 
 .time span {
-  font-size: 10px;
+  font-size: 9px;
+  color: #d8b77a;
   letter-spacing: 1px;
-  color: #a77a91;
 }
 
 .message {
-  font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.9;
+  font-size: 15px;
+  color: #f1dfbb;
   margin-top: 20px;
 }
 
 .footer {
+  color: #c8a46b;
   font-size: 12px;
-  margin-top: 25px;
-  color: #bd83a0;
+  margin-top: 28px;
 }
 
-.heart {
+.sparkle {
   position: fixed;
-  bottom: -30px;
-  font-size: 20px;
-  animation: rise linear infinite;
-  opacity: .65;
   pointer-events: none;
+  color: #f6d58c;
+  animation: sparkle 3s ease-in-out infinite;
+  opacity: 0;
 }
 
-@keyframes rise {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
+@keyframes sparkle {
+  0%, 100% {
     opacity: 0;
+    transform: scale(.5);
+  }
+  50% {
+    opacity: .8;
+    transform: scale(1.2);
   }
 }
 
-@keyframes float {
-  50% { transform: translateY(-9px) rotate(5deg); }
-}
-
-@media(max-width:350px) {
-  h1 { font-size: 27px; }
-  .time strong { font-size: 20px; }
+@media(max-width:380px) {
+  .scroll-stage {
+    height: 450px;
+  }
+  .parchment {
+    padding: 25px 13px;
+  }
+  .parchment p {
+    font-size: 13px;
+  }
 }
 </style>
-  
-  
+
+<!-- EXISTING ONESIGNAL CONFIGURATION -->
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
+window.OneSignalDeferred = window.OneSignalDeferred || [];
 
-  OneSignalDeferred.push(async function(OneSignal) {
-    try {
-      await OneSignal.init({
-        appId: "30d94e10-cfdd-459f-93a6-d19904313c43",
-        serviceWorkerPath: "/babyyyy-birthday-surprise/OneSignalSDKWorker.js",
-        serviceWorkerParam: {
-          scope: "/babyyyy-birthday-surprise/"
-        }
-      });
+OneSignalDeferred.push(async function(OneSignal) {
+  try {
+    await OneSignal.init({
+      appId: "30d94e10-cfdd-459f-93a6-d19904313c43",
+      serviceWorkerPath: "/babyyyy-birthday-surprise/OneSignalSDKWorker.js",
+      serviceWorkerParam: {
+        scope: "/babyyyy-birthday-surprise/"
+      }
+    });
 
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        '<p style="position:fixed;bottom:10px;left:10px;background:#dfffe5;color:#174d28;padding:12px;z-index:99999;border-radius:10px;">OneSignal initialized successfully</p>'
-      );
+    await OneSignal.Slidedown.promptPush();
 
-      await OneSignal.Slidedown.promptPush();
-
-    } catch (error) {
-      document.body.insertAdjacentHTML(
-        "beforeend",
-        '<p style="position:fixed;bottom:10px;left:10px;background:#ffe1e1;color:#800;padding:12px;z-index:99999;">OneSignal error: ' +
-        String(error.message) +
-        '</p>'
-      );
-    }
-  });
+  } catch (error) {
+    console.error("OneSignal error:", error);
+  }
+});
 </script>
-  
 </head>
 
 <body>
 
-<div class="container">
-  <main class="card">
+<!-- SCENE 1: ROYAL INVITATION -->
 
-    <div class="ribbon">🎀</div>
+<section class="scene active" id="invitationScene">
 
-    <p class="subtitle">A little something special for</p>
+  <p class="eyebrow">✦ A royal announcement ✦</p>
 
-    <h1>Babyyyyy 💗</h1>
+  <div class="scroll-stage" id="scroll">
+
+    <div class="parchment">
+      <div class="parchment-content">
+
+        <div class="ornament">❦ ✧ ❦</div>
+
+        <p>BY THE ROYAL DECREE</p>
+
+        <h1>A Special Invitation</h1>
+
+        <p>
+          To the most precious person in this kingdom,
+          an extraordinary celebration awaits.
+        </p>
+
+        <div class="ornament">❧ ♛ ❧</div>
+
+        <p>
+          The royal celebration approaches...
+          <br>
+          Your presence is requested.
+        </p>
+
+        <button class="main-button" id="enterButton"
+          onclick="enterCelebration()">
+          Enter the Royal Celebration ♛
+        </button>
+
+      </div>
+    </div>
+
+    <div class="cloth cloth-top"></div>
+    <div class="cloth cloth-bottom"></div>
+
+    <div class="seal">♛</div>
+
+  </div>
+
+  <button class="main-button" id="openButton"
+    onclick="openScroll()">
+    Unseal Your Invitation ✦
+  </button>
+
+  <p class="footer">
+    Sealed with royal elegance ♡
+  </p>
+
+</section>
+
+<!-- SCENE 2: COUNTDOWN -->
+
+<section class="scene" id="countdownScene">
+
+  <div class="countdown-card">
+
+    <div class="crown">♛</div>
+
+    <p class="eyebrow">The kingdom awaits</p>
+
+    <h1>Babyyyyy 🎀</h1>
 
     <p class="subtitle">
-      Someone's special day is getting closer...
+      A very special day is approaching.
+      <br>
+      The celebration shall begin on 28 December.
     </p>
 
+    <div class="ornament">✧ ❦ ✧</div>
+
     <div class="countdown">
+
       <div class="time">
         <strong id="days">00</strong>
         <span>DAYS</span>
@@ -194,84 +452,132 @@ h1 {
         <strong id="seconds">00</strong>
         <span>SECONDS</span>
       </div>
+
     </div>
 
     <div class="message" id="message">
-      Every second brings us closer to your special day. 🌷
+      Every passing second brings us closer
+      to your royal celebration. ✨
       <br><br>
-      Keep smiling, little princess. 💕
+      May your day be filled with happiness. 🎀
     </div>
 
-    <div class="ribbon" style="font-size:30px;margin-top:25px">
-      🧸 💌 🌸
-    </div>
+    <div class="ornament">❦ ♛ ❦</div>
 
     <div class="footer">
+      A celebration worthy of royalty
+      <br><br>
       Made with a little extra love ♡
     </div>
 
-  </main>
-</div>
+  </div>
+
+</section>
 
 <script>
+
+/* SCROLL OPENING */
+
+function openScroll() {
+
+  const scroll = document.getElementById("scroll");
+
+  scroll.classList.add("open");
+
+  document.getElementById("openButton").style.display = "none";
+
+  setTimeout(() => {
+    document.getElementById("enterButton")
+      .classList.add("visible");
+  }, 1900);
+
+}
+
+/* ENTER COUNTDOWN */
+
+function enterCelebration() {
+
+  document.getElementById("invitationScene")
+    .classList.remove("active");
+
+  document.getElementById("countdownScene")
+    .classList.add("active");
+
+}
+
+/* BIRTHDAY COUNTDOWN */
+
 const birthday = new Date(
   "2026-12-28T00:00:00+05:30"
 ).getTime();
 
 function updateCountdown() {
+
   const now = Date.now();
   const difference = birthday - now;
 
   if (difference <= 0) {
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
+
+    ["days", "hours", "minutes", "seconds"]
+      .forEach(id => {
+        document.getElementById(id).textContent = "00";
+      });
 
     document.getElementById("message").innerHTML =
-      "HAPPIEST BIRTHDAY BABYYYYY! 🎂💗<br><br>" +
-      "Your special day is finally here! 🎀";
+      "HAPPIEST BIRTHDAY BABYYYYY! 🎂🎀" +
+      "<br><br>" +
+      "Your special day has finally arrived! ♛";
 
     return;
   }
 
   const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference % 86400000) / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
+  const hours = Math.floor(
+    (difference % 86400000) / 3600000
+  );
+  const minutes = Math.floor(
+    (difference % 3600000) / 60000
+  );
+  const seconds = Math.floor(
+    (difference % 60000) / 1000
+  );
 
   document.getElementById("days").textContent = days;
   document.getElementById("hours").textContent =
-    String(hours).padStart(2,"0");
+    String(hours).padStart(2, "0");
   document.getElementById("minutes").textContent =
-    String(minutes).padStart(2,"0");
+    String(minutes).padStart(2, "0");
   document.getElementById("seconds").textContent =
-    String(seconds).padStart(2,"0");
+    String(seconds).padStart(2, "0");
+
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
+/* SUBTLE GOLDEN SPARKLES */
 
-  const symbols = ["💗","💕","🎀","✨","🌸"];
-  heart.textContent =
-    symbols[Math.floor(Math.random()*symbols.length)];
+function createSparkle() {
 
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.animationDuration =
-    (5 + Math.random()*5) + "s";
+  const sparkle = document.createElement("div");
 
-  document.body.appendChild(heart);
+  sparkle.className = "sparkle";
+  sparkle.textContent = "✦";
 
-  setTimeout(() => heart.remove(),10000);
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.top = Math.random() * 100 + "vh";
+  sparkle.style.animationDuration =
+    (2 + Math.random() * 3) + "s";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 5000);
+
 }
 
-setInterval(createHeart,800);
+setInterval(createSparkle, 900);
+
 </script>
 
 </body>
 </html>
-
